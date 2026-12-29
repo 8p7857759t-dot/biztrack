@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16834a"><title>BizTrack</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f5f7f6;--card:#fff;--text:#18231d;--muted:#66736b;--accent:#16834a;--line:#e4ebe6}
+[data-theme="blue"]{--accent:#173b70}
+[data-theme="black"]{--bg:#111;--card:#202020;--text:#f4f4f4;--muted:#b5b5b5;--line:#383838}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--card);padding:18px 16px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.brand{font-size:23px;font-weight:800;letter-spacing:-.5px}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.metric small{color:var(--muted)}.metric strong{display:block;font-size:22px;margin-top:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:3}
+nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px 3px}
+nav button.active{color:var(--accent);font-weight:700}
+button,.btn{background:var(--accent);color:white;border:0;border-radius:10px;padding:11px 14px;font-weight:650;cursor:pointer}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);margin:6px 0 12px;font:inherit}
+label{font-size:13px;color:var(--muted)}h2{font-size:19px;margin:8px 0 14px}h3{font-size:15px;margin:0 0 8px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.muted{color:var(--muted)}.item{padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.hidden{display:none!important}.full{width:100%}.danger{background:#b83b3b}.pill{font-size:11px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:4px 8px;border-radius:20px}
+</style></head>
+<body>
+<header><div class="brand">BizTrack</div><div class="sub" data-i18n="tag">Smart Business Management</div></header>
+<main>
+<section id="dashboard">
+<h2 data-i18n="overview">Business overview</h2>
+<div class="grid">
+<div class="card metric"><small data-i18n="sales">Sales</small><strong id="totalSales">৳0</strong></div>
+<div class="card metric"><small data-i18n="expenses">Expenses</small><strong id="totalExpenses">৳0</strong></div>
+<div class="card metric"><small data-i18n="profit">Net result</small><strong id="netProfit">৳0</strong></div>
+<div class="card metric"><small data-i18n="products">Products</small><strong id="productCount">0</strong></div>
+</div>
+<div class="card"><h3 data-i18n="recent">Recent activity</h3><div id="recentList" class="muted">No activity yet.</div></div>
+</section>
+<section id="salesPage" class="hidden">
+<h2 data-i18n="addSale">Add a sale</h2><div class="card">
+<label data-i18n="saleAmount">Sale amount</label><input id="saleAmount" type="number" min="0" step="0.01" placeholder="e.g. 1200">
+<label data-i18n="saleNote">Note (optional)</label><input id="saleNote" placeholder="Customer / item">
+<button class="full" onclick="addEntry('sale')" data-i18n="saveSale">Save sale</button></div>
+<div class="card"><h3 data-i18n="history">Sales history</h3><div id="salesList"></div></div>
+</section>
+<section id="expensesPage" class="hidden">
+<h2 data-i18n="addExpense">Add an expense</h2><div class="card">
+<label data-i18n="expenseAmount">Expense amount</label><input id="expenseAmount" type="number" min="0" step="0.01" placeholder="e.g. 300">
+<label data-i18n="expenseNote">Expense details</label><input id="expenseNote" placeholder="Transport / packaging">
+<button class="full" onclick="addEntry('expense')" data-i18n="saveExpense">Save expense</button></div>
+<div class="card"><h3 data-i18n="history">Expense history</h3><div id="expensesList"></div></div>
+</section>
+<section id="productsPage" class="hidden">
+<h2 data-i18n="products">Products & stock</h2><div class="card">
+<label data-i18n="productName">Product name</label><input id="productName" placeholder="Product name">
+<div class="row"><div><label data-i18n="quantity">Quantity</label><input id="productQty" type="number" min="0" placeholder="0"></div><div><label data-i18n="unitPrice">Selling price</label><input id="productPrice" type="number" min="0" placeholder="0"></div></div>
+<button class="full" onclick="addProduct()" data-i18n="saveProduct">Add product</button></div>
+<div class="card"><div id="productsList"></div></div>
+</section>
+<section id="settingsPage" class="hidden">
+<h2 data-i18n="settings">Settings</h2><div class="card">
+<label data-i18n="language">Language</label><select id="language" onchange="setLanguage(this.value)"><option value="en">English</option><option value="bn">বাংলা</option></select>
+<label data-i18n="theme">Theme</label><select id="theme" onchange="setTheme(this.value)"><option value="green">Emerald Green</option><option value="blue">Navy Blue</option><option value="black">Black</option></select>
+<p class="muted" data-i18n="localNote">Your data is stored on this device in this MVP. Export/backup and cloud sync are not included yet.</p>
+<button class="danger full" onclick="resetData()" data-i18n="reset">Delete all local data</button></div>
+<div class="card"><h3>BizTrack MVP</h3><p class="muted">Offline-first starter prototype. Use the same device and browser to access your saved data.</p></div>
+</section>
+</main>
+<nav>
+<button class="active" onclick="showPage('dashboard',this)">⌂<br><span data-i18n="home">Home</span></button>
+<button onclick="showPage('salesPage',this)">＋<br><span data-i18n="sales">Sales</span></button>
+<button onclick="showPage('expensesPage',this)">−<br><span data-i18n="expenses">Expenses</span></button>
+<button onclick="showPage('productsPage',this)">▦<br><span data-i18n="products">Products</span></button>
+<button onclick="showPage('settingsPage',this)">⚙<br><span data-i18n="settings">Settings</span></button>
+</nav>
+<script>
+const words={
+en:{tag:"Smart Business Management",overview:"Business overview",sales:"Sales",expenses:"Expenses",profit:"Net result",products:"Products",recent:"Recent activity",addSale:"Add a sale",saleAmount:"Sale amount",saleNote:"Note (optional)",saveSale:"Save sale",history:"History",addExpense:"Add an expense",expenseAmount:"Expense amount",expenseNote:"Expense details",saveExpense:"Save expense",productName:"Product name",quantity:"Quantity",unitPrice:"Selling price",saveProduct:"Add product",settings:"Settings",language:"Language",theme:"Theme",localNote:"Your data is stored on this device in this MVP. Export/backup and cloud sync are not included yet.",reset:"Delete all local data",home:"Home",empty:"No activity yet."},
+bn:{tag:"স্মার্ট ব্যবসা ব্যবস্থাপনা",overview:"ব্যবসার সারসংক্ষেপ",sales:"বিক্রি",expenses:"খরচ",profit:"নিট ফলাফল",products:"পণ্য",recent:"সাম্প্রতিক কার্যক্রম",addSale:"বিক্রি যোগ করুন",saleAmount:"বিক্রির পরিমাণ",saleNote:"নোট (ঐচ্ছিক)",saveSale:"বিক্রি সংরক্ষণ",history:"তালিকা",addExpense:"খরচ যোগ করুন",expenseAmount:"খরচের পরিমাণ",expenseNote:"খরচের বিবরণ",saveExpense:"খরচ সংরক্ষণ",productName:"পণ্যের নাম",quantity:"পরিমাণ",unitPrice:"বিক্রয় মূল্য",saveProduct:"পণ্য যোগ করুন",settings:"সেটিংস",language:"ভাষা",theme:"থিম",localNote:"এই MVP-তে তথ্য এই ডিভাইসেই সংরক্ষিত থাকে। Export/Backup ও Cloud Sync এখনো যোগ করা হয়নি।",reset:"সব স্থানীয় তথ্য মুছুন",home:"হোম",empty:"এখনো কোনো কার্যক্রম নেই।"}};
+let data=JSON.parse(localStorage.getItem("biztrack-data")||'{"entries":[],"products":[]}');
+let lang=localStorage.getItem("biztrack-lang")||"en";
+let theme=localStorage.getItem("biztrack-theme")||"green";
+function money(n){return new Intl.NumberFormat(lang==="bn"?"bn-BD":"en-BD",{style:"currency",currency:"BDT",maximumFractionDigits:0}).format(n||0)}
+function persist(){localStorage.setItem("biztrack-data",JSON.stringify(data));render()}
+function addEntry(type){let amount=Number(document.getElementById(type==="sale"?"saleAmount":"expenseAmount").value);let note=document.getElementById(type==="sale"?"saleNote":"expenseNote").value.trim();if(!amount||amount<=0){alert(lang==="bn"?"সঠিক পরিমাণ লিখুন":"Enter a valid amount");return}data.entries.unshift({type,amount,note,date:new Date().toISOString()});document.getElementById(type==="sale"?"saleAmount":"expenseAmount").value="";document.getElementById(type==="sale"?"saleNote":"expenseNote").value="";persist()}
+function addProduct(){let name=document.getElementById("productName").value.trim(),qty=Number(document.getElementById("productQty").value),price=Number(document.getElementById("productPrice").value);if(!name){alert("Enter product name");return}data.products.unshift({name,qty,price});document.getElementById("productName").value="";document.getElementById("productQty").value="";document.getElementById("productPrice").value="";persist()}
+function showPage(id,btn){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");}
+function setLanguage(v){lang=v;localStorage.setItem("biztrack-lang",v);applyLanguage()}
+function setTheme(v){theme=v;localStorage.setItem("biztrack-theme",v);document.documentElement.dataset.theme=v==="green"?"":v}
+function applyLanguage(){document.querySelectorAll("[data-i18n]").forEach(el=>{let k=el.dataset.i18n;if(words[lang][k])el.textContent=words[lang][k]});document.documentElement.lang=lang;render()}
+function resetData(){if(confirm(lang==="bn"?"সব তথ্য মুছে ফেলবেন?":"Delete all saved data?")){data={entries:[],products:[]};persist()}}
+function render(){
+let sales=data.entries.filter(x=>x.type==="sale").reduce((a,x)=>a+x.amount,0),expenses=data.entries.filter(x=>x.type==="expense").reduce((a,x)=>a+x.amount,0);
+document.getElementById("totalSales").textContent=money(sales);document.getElementById("totalExpenses").textContent=money(expenses);document.getElementById("netProfit").textContent=money(sales-expenses);document.getElementById("productCount").textContent=data.products.length;
+let recent=data.entries.slice(0,6);document.getElementById("recentList").innerHTML=recent.length?recent.map(x=>`<div class="item"><b>${x.type==="sale"?(lang==="bn"?"বিক্রি":"Sale"):(lang==="bn"?"খরচ":"Expense")} · ${money(x.amount)}</b><div class="muted">${x.note||""} · ${new Date(x.date).toLocaleDateString()}</div></div>`).join(""):words[lang].empty;
+["sale","expense"].forEach(t=>{let el=document.getElementById(t==="sale"?"salesList":"expensesList");let arr=data.entries.filter(x=>x.type===t);el.innerHTML=arr.length?arr.map(x=>`<div class="item">${money(x.amount)} <span class="muted">· ${x.note||""} · ${new Date(x.date).toLocaleDateString()}</span></div>`).join(""):words[lang].empty});
+document.getElementById("productsList").innerHTML=data.products.length?data.products.map(p=>`<div class="item"><b>${p.name}</b><div class="muted">${lang==="bn"?"স্টক":"Stock"}: ${p.qty} · ${money(p.price)}</div></div>`).join(""):words[lang].empty;
+}
+document.getElementById("language").value=lang;document.getElementById("theme").value=theme;setTheme(theme);applyLanguage();render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script></body></html>
