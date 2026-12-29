@@ -4,13 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#16834a"><title>BizTrack</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#f5f7f6;--card:#fff;--text:#18231d;--muted:#66736b;--accent:#16834a;--line:#e4ebe6}
 [data-theme="blue"]{--accent:#173b70}
 [data-theme="black"]{--bg:#111;--card:#202020;--text:#f4f4f4;--muted:#b5b5b5;--line:#383838}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header{background:var(--card);padding:18px 16px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
-.brand{font-size:23px;font-weight:800;letter-spacing:-.5px}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.brand-wrap{display:flex;align-items:center;gap:10px}.brand-logo{width:42px;height:42px;border-radius:12px;object-fit:cover;border:1px solid var(--line)}.brand{font-size:23px;font-weight:800;letter-spacing:-.5px}.sub{color:var(--muted);font-size:12px;margin-top:3px}
 main{max-width:760px;margin:auto;padding:16px 14px 90px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
 .metric small{color:var(--muted)}.metric strong{display:block;font-size:22px;margin-top:8px}
@@ -24,7 +26,7 @@ label{font-size:13px;color:var(--muted)}h2{font-size:19px;margin:8px 0 14px}h3{f
 .hidden{display:none!important}.full{width:100%}.danger{background:#b83b3b}.pill{font-size:11px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:4px 8px;border-radius:20px}
 </style></head>
 <body>
-<header><div class="brand">BizTrack</div><div class="sub" data-i18n="tag">Smart Business Management</div></header>
+<header><div class="brand-wrap"><img class="brand-logo" src="biztrack-logo.png" alt="BizTrack logo"><div><div class="brand">BizTrack</div><div class="sub" data-i18n="tag">Smart Business Management</div></div></div></header>
 <main>
 <section id="dashboard">
 <h2 data-i18n="overview">Business overview</h2>

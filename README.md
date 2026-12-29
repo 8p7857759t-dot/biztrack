@@ -18,3 +18,7 @@ This is a starter MVP, not a production-ready commercial app. Data stays in the 
 4. Launch BizTrack from the Home Screen.
 
 A Windows PC can edit and publish the files. An iPhone is not required for development.
+
+
+## Branding update
+This version includes the BizTrack growth-analytics logo, a branded app header, and 192px/512px install icons. Upload all files in this folder to the root of the existing GitHub repository, replacing files with matching names. Then refresh the GitHub Pages site. On iPhone, remove the old Home Screen shortcut and add it again from Safari to refresh its icon.
